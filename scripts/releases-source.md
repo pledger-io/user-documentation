@@ -5,6 +5,51 @@ Edit this file, then run: `scripts/generate-releases.ps1`
 Use `## 5.1.0` for version headings (or `== 5.1.0` — both work).
 Use `###` / `####` for sections (or `===` / `====`).
 
+## 6.0.3
+
+*Release date: 2026-10-04*
+
+## Changes
+
+- Force metadata loading to prevent lazy-loading issues
+- Add support for configuring the maximum refresh-token age
+
+## Dependency management
+
+### Backend
+- Update `io.micronaut.platform:micronaut-platform` to v5.1.5
+- Update `org.bouncycastle:bcprov-jdk18on` to v1.86
+- Update `org.bouncycastle:bcpkix-jdk18on` to v1.86
+- Update `analysis-axion` to v1.21.4
+- Update Gradle to v9.8.0
+- Update non-major dependencies
+
+### Frontend
+- Update React to v19.3.0
+- Update `@eslint-react/eslint-plugin` to v5.21.0
+- Update `axios` to v1.20.0
+- Update `sass` to v1.105.0
+- Update `sass-embedded` to v1.105.1
+- Update `eslint` to v10.11.0
+- Update `typescript-eslint` to v8.70.0
+- Update `react-hook-form` to v7.88.0
+- Update `spacetime` to v7.15.0
+- Update `vite` to v8.3.0
+- Update `react-router` to v8.4.0
+- Update `jsdom` to v30.1.1
+- Update `lint-staged` to v17.6.0
+- Update Node.js support to `>=22.0.0 <=26.10.0`
+- Update Java JDK to v25
+- Update patch version dependencies
+
+### Build tooling
+- Update Micronaut to v5.2.0
+- Update Ollama Docker image to v0.35.0
+- Update Electron to v44.5.1
+- Update Java JDK to v25.0.4+101.0.LTS
+- Update Gradle to v9.8.0
+- Update patch dependencies
+
 ## 6.0.2
 
 *Release date: 2026-09-06*

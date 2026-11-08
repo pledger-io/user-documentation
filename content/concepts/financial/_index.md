@@ -11,14 +11,16 @@ It provides conceptual background so the how-to and getting-started guides are e
 
     {{< card path="concepts/financial/accounts" header-style="none" />}}
     {{< card path="concepts/financial/transactions" header-style="none" />}}
-    {{< card path="concepts/financial/recurring-transactions" header-style="none" />}}
+    {{< card path="concepts/financial/categories" header-style="none" />}}
     {{< card path="concepts/financial/budgets" header-style="none" />}}
+    {{< card path="concepts/financial/recurring-transactions" header-style="none" />}}
     {{< card path="concepts/financial/contracts" header-style="none" />}}
+    {{< card path="concepts/financial/saving-goals" header-style="none" />}}
 
 {{</ card-group>}}
 
 ## Recommended reading order
 
 Start with [Accounts](/concepts/financial/accounts/) and [Transactions](/concepts/financial/transactions/) to understand the core model.
-Then continue with [Budgets](/concepts/financial/budgets/) and [Recurring Transactions](/concepts/financial/recurring-transactions/).
-Finish with [Contracts](/concepts/financial/contracts/) for agreement-based financial workflows.
+Then continue with [Categories](/concepts/financial/categories/) and [Budgets](/concepts/financial/budgets/) to learn how spending is organized.
+Finish with [Contracts](/concepts/financial/contracts/), [Recurring Transactions](/concepts/financial/recurring-transactions/), and [Saving goals](/concepts/financial/saving-goals/) for longer-term planning.

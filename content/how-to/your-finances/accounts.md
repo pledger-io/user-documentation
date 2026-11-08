@@ -30,7 +30,7 @@ The overview page lists all accounts for the selected type.
 
 ## Adding new accounts
 
-Creating or editing accounts can be done by either clicking the `Add account` button in the top of the overview page or by clicking the icon:square-edit[] icon in the context menu.
+Creating or editing accounts can be done by either clicking the `Add account` button in the top of the overview page or by clicking the <i class="fas fa-edit"></i> icon in the context menu.
 You will be presented a form which allows you to enter all the account information.
 
 {{< image src="img/how-to/accounts/asset-create.png" caption="The account form" >}}
@@ -39,7 +39,7 @@ On this form the following fields are mandatory:
 
 - `Name`, enter a descriptive name for the account
 - `Currency`, select one of the available currencies
-- `Type`, the type of account you wish
+- `Type`, the type of account you wish to create
 
 ## Reconciling accounts
 
@@ -47,8 +47,10 @@ Account reconciliation can be used to correct any missing funds or transactions 
 You can do this using a yearly bank statement you receive from your bank.
 Pledger.io will then add a transaction correction to match the years end balance with your bank statement.
 
-You start an account reconciliation by clicking the icon:check[] icon in the context menu of the account you wish to reconcile.
+You start an account reconciliation by clicking the <i class="fas fa-check"></i> icon in the context menu of the account you wish to reconcile.
 This will open a reconciliation form.
+
+{{< image src="img/how-to/accounts/asset-reconcile.png" caption="The account reconciliation form" >}}
 
 In this form enter the year you wish to perform the reconciliation for as well as the opening and closing
 balance as indicated by your bank statement. Once you `Save` the reconciliation Pledger.io will compare the
@@ -63,8 +65,10 @@ The previous year should be reconciled before you can continue.
 When account reconciliation fails due to a mismatch in opening balances you will be presented with the reconciliation overview.
 This is displayed on the accounts overview page below the account list.
 
+{{< image src="img/how-to/accounts/asset-reconcile-overview.png" caption="The reconciliation overview on the accounts page" >}}
+
 You can now either correct the opening balance manually.
-By creating a new transaction with the difference, or start an account reconciliation for the previous year by clicking the icon:hammer[] icon.
+By creating a new transaction with the difference, or start an account reconciliation for the previous year by clicking the <i class="fas fa-hammer"></i> icon.
 Once the previous year is reconciled Pledger.io will automatically resume the incomplete account reconciliation as well.
 
-If you have chosen to enter a manual correction then you can click the icon:redo[] icon to retry the account reconciliation.
+If you have chosen to enter a manual correction then you can click the <i class="fas fa-redo"></i> icon to retry the account reconciliation.

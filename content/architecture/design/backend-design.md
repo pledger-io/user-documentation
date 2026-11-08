@@ -48,13 +48,19 @@ This is done to allow the application to be designed around a use case, like per
 
 | Module | Dependencies | Description |
 | --- | --- | --- |
-| Core | - | The base module for the entire Pledger.io application. |
-| Banking | - Core | The module contains all logic regarding the transaction management and account management. |
-| Classification | - Core<br>- Banking | Contains a system to categorize things in Pledger.io. |
-| Budget | - Core<br>- Banking | Contains the logic allowing users to budget their spending. |
-| Contract | - Core<br>- Banking | Contains the logic allowing users to manage any contracts they have for spending. |
-| Suggestions | - Core<br>- Banking<br>- Classification<br>- Budget | Contains logic to suggest changes to transactions, either using pre-defined rules or AI. |
-| Exporter | - Core<br>- Banking<br>- Classification<br>- Budget | Contains the logic to import and export all information from a users account. |
+| Core | - | The base module: users, security, settings, currency, files, mail, and module enablement. |
+| Banking | - Core | Accounts, transactions, transaction schedules, tags, saving goals, reconciliation, and balance queries. |
+| Classification | - Core<br>- Banking | Categories and classification support for transactions and budgets. |
+| Budget | - Core<br>- Banking | Budgets, expenses, budget periods, and computed budget balances. |
+| Contract | - Core<br>- Banking | Contracts, expiration notifications, and contract schedules. |
+| Suggestion | - Core<br>- Banking<br>- Classification<br>- Contract<br>- Budget | Transaction rules, rule groups, and AI-assisted classification. |
+| Spending | - Core<br>- Banking<br>- Budget | Spending analysis jobs, detected insights, patterns, and anomaly detection. |
+| Project | - Core<br>- Banking | Projects used by invoicing and time tracking. |
+| Invoice | - Core<br>- Banking<br>- Project | Clients, invoice templates, invoices, and PDF generation. |
+| Exporter | - Core<br>- Banking<br>- Classification<br>- Contract<br>- Budget<br>- Suggestion<br>- Project<br>- Invoice | Import/export profiles, CSV import, batch import jobs, and transaction export. |
+
+Modules may also depend on themselves.
+The authoritative and test-enforced version of this matrix lives in the `rest-application` repository (`ArchitectureTest`).
 
 ### Architecture of each module
 

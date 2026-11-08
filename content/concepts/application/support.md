@@ -9,12 +9,12 @@ If you found a bug, have a feature request or another idea for improvements, ple
 Include as much detail as possible to make it easier to identify and solve the bug.
 
 >[!NOTE]
-> Keep in mind this is a project that is only developed by on voluntary basis.
+> Keep in mind this is a project that is only developed on a voluntary basis.
 > It may take some time for issues to be resolved.
 
 ## Contributing code
 
-Pledger.io is developed as Open Source project in peoples spare time.
+Pledger.io is developed as an Open Source project in people's spare time.
 If you have a good idea or suggestion and have some coding experience feel free to contribute to the project.
 When contributing please keep the following in mind:
 

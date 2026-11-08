@@ -32,5 +32,5 @@ WARNING: The opening balance and date cannot be changed after creation, verify i
 ## Editing a liability
 
 To update the meta-information of a liability account you can click the
-icon:square-edit[] icon in the overview page in front of the liability you wish to change.
+<i class="fas fa-edit"></i> icon in the overview page in front of the liability you wish to change.
 When changing a liability the same form is displayed as when you create a new one, with one exception: you cannot change the start date or the opening balance.

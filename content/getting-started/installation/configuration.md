@@ -14,6 +14,12 @@ Pledger.io uses environment variables to configure the application.
 | Variable | Description | Default |
 | --- | --- | --- |
 | `DB_TYPE` | The type of database to use, allowed are `h2` or `mysql` | h2 |
+| `MICRONAUT_ENVIRONMENTS` | Comma-separated Micronaut environment profiles, for example `h2,jpa` or `mysql,jpa`. The Docker image normally sets this for you based on `DB_TYPE`. | - |
+| `MICRONAUT_APPLICATION_STORAGE_LOCATION` | Directory used for uploaded and generated files. Mount a volume here to keep data across container restarts. | JVM temp directory |
+
+>[!NOTE]
+>The backend also ships a PostgreSQL profile (`psql`).
+>Advanced setups can activate it directly with `MICRONAUT_ENVIRONMENTS=jpa,psql` instead of using `DB_TYPE`.
 
 ## MySQL configuration options
 
@@ -21,13 +27,17 @@ If the database type is set to `mysql` then the following environment variables 
 
 | Variable | Description | Default |
 | --- | --- | --- |
-| `DATABASE_HOST` | The MySQL server host, only if `DB_TYPE` is mysql | localhost |
-| `DATABASE_SCHEMA` | The MySQL schema to use, only if `DB_TYPE` is mysql | fintrack |
-| `DATABASE_PASSWORD` | The MySQL user for authentication, only if `DB_TYPE` is mysql | fintrack |
+| `DATABASE_HOST` | The MySQL server host | localhost |
+| `DATABASE_PORT` | The MySQL server port | 3306 |
+| `DATABASE_SCHEMA` | The MySQL schema to use | fintrack |
+| `DATABASE_USER` | The MySQL user for authentication | fintrack |
+| `DATABASE_PASSWORD` | The MySQL password for authentication | fintrack |
 
 ## Mail configuration options
 
-When using the mail feature of Pledger.io the following environment variables are used.
+Mail is disabled by default (a mock mail sender is used).
+To enable real mail delivery, activate the `smtp` environment profile, for example
+`MICRONAUT_ENVIRONMENTS=h2,jpa,smtp`, and configure the following variables.
 
 | Variable | Description | Default |
 | --- | --- | --- |
@@ -35,9 +45,11 @@ When using the mail feature of Pledger.io the following environment variables ar
 | `SMTP_USER` | The SMTP user for authentication | - |
 | `SMTP_PASSWORD` | The SMTP password for authentication | - |
 
+The connection uses port `587` with STARTTLS.
+
 ## OpenID configuration options
 
-When you want ot enable OpenID connect in Pledger.io you will have to configure the following settings.
+When you want to enable OpenID connect in Pledger.io you will have to configure the following settings.
 
 | Variable | Description | Default |
 | --- | --- | --- |
@@ -54,11 +66,7 @@ Alternatively you can use the normal image but use [OpenAI](https://platform.ope
 | Variable | Description | Default |
 | --- | --- | --- |
 | `AI_ENGINE` | The engine to use. Supported are `ollama` and `open-ai` | ollama |
-| `AI_MODEL` | The Ollama model to use, only used with AI_ENGINE 'ollama' | qwen2.5-coder:1.5b |
-| `AI_AUGMENTER_ENABLED` | Should the context for the LLM be expanded with budget, category and tag information | true |
-| `OPENAI_TOKEN` | The application token for OpenAI, must be set when AI_ENGINE is 'open-ai' | - |
-
-{{< alert alert-type="danger" >}}
-Please leave `AI_AUGMENTER_ENABLED` enabled with the default model.
-This can be disabled when using larger models as they have a better understanding of the transaction information and tools.
-{{</ alert >}}
+| `AI_MODEL` | The Ollama model to use, only used with AI_ENGINE `ollama` | qwen3:4b |
+| `AI_TEMPERATURE` | Controls the creativity of the model, between `0` (predictable) and `1` (creative) | 0.7 |
+| `APPLICATION_AI_OLLAMA_URI` | The URI of the Ollama server, only used with AI_ENGINE `ollama` | http://localhost:11434 |
+| `OPENAI_TOKEN` | The application token for OpenAI, must be set when AI_ENGINE is `open-ai` | - |

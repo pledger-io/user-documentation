@@ -8,8 +8,6 @@
 - title: Process
   pages:
     - title: Transaction Import
-    - title: Scheduled Transactions
-    - title: Contract Termination
     - title: Account Reconcile
 - title: Architecture Decision Records
   pages:

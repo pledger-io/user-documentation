@@ -6,7 +6,7 @@ weight: 2
 
 ## Api operations involved
 
-In the frondend application the following API operations are involved:
+In the frontend application the following API operations are involved:
 
 - `POST /v2/api/batch-importer-config`, for creating a new import configuration.
 - `POST /v2/api/batch-importer`, for creating a new import job.
@@ -27,7 +27,7 @@ When calling the `POST /v2/api/batch-importer-config` API operation, the user mu
 
 Make sure to store the returned `id` of the configuration, as it will be required when creating the import job.
 
-More details on this can be found in the [Create batch import configuration](architecture/api-docs/#tag/batch-importer/operation/createConfiguration).
+More details on this can be found in the [Create batch import configuration](/architecture/api-docs/#tag/batch-importer/operation/createConfiguration).
 
 ### Creating the import job
 
@@ -40,7 +40,7 @@ When calling the `POST /v2/api/batch-importer` API operation, the user must prov
 }
 ```
 
-More details on this can be found in the [Create batch import job](architecture/api-docs/#tag/batch-importer/operation/createJob).
+More details on this can be found in the [Create batch import job](/architecture/api-docs/#tag/batch-importer/operation/createJob).
 
 ### Available user task
 

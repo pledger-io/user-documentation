@@ -31,7 +31,7 @@ A special version of the Docker Image is released that contains the Ollama softw
 NOTE: Use this docker image `ghcr.io/pledger-io/amd64-embedded-llm`.
 
 When starting the docker image it will automatically download the model configured in the environment.
-Please see the page `[Large Language Model options](/getting-started/installation/configuration/)` for how to configure Pledger.io correctly.
+Please see the page [Large Language Model options](/getting-started/installation/configuration/) for how to configure Pledger.io correctly.
 
 ### Choosing different AI models
 
@@ -53,12 +53,12 @@ To utilize the GPU you would have to adopt the docker command to something like 
          -p 8080:8080 \
          --gpus=all \
          --name pledger \
-         -e DB_TYPE=mysql
-         -e DATABASE_HOST=mariadb
-         -e DATABASE_SCHEMA=pledger
-         -e DATABASE_USER=pledger
-         -e DATABASE_PASSWORD=pledger
-         -e AI_MODEL=llama3.3
+         -e DB_TYPE=mysql \
+         -e DATABASE_HOST=mariadb \
+         -e DATABASE_SCHEMA=pledger \
+         -e DATABASE_USER=pledger \
+         -e DATABASE_PASSWORD=pledger \
+         -e AI_MODEL=llama3.3 \
          ghcr.io/pledger-io/amd64-embedded-llm:stable
 ```
 
@@ -85,8 +85,8 @@ Pledger.io will allow access to the list of budgets, categories and tags, as wel
 For Open AI to be used you will have to set the following environment variables:
 
 - `AI_ENGINE` should be set to `open-ai`.
-- `OPENAI_TOKEN` should contain the key that [was created before](#open_ai_generate_token).
+- `OPENAI_TOKEN` should contain the key that [was created before](#generating-an-api-key).
 
 >[!NOTE]
->If you are not using the docker image with embedded LLM you *must* also set the `MICRAUT_PROFILES` variable to `ai`.
+>If you are not using the docker image with embedded LLM you *must* also set the `MICRONAUT_ENVIRONMENTS` variable to `ai`.
 >This will enable the AI features inside Pledger.io.

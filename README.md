@@ -14,6 +14,9 @@ Static documentation site for [pledger.io](https://www.pledger.io/), built with 
 # Install theme modules
 hugo mod get
 
+# Only on Hugo >= 0.153: vendor + patch theme mounts (see note below)
+pwsh scripts/vendor-theme.ps1
+
 # Regenerate release pages from source (required before first build)
 pwsh scripts/generate-releases.ps1
 
@@ -28,6 +31,13 @@ hugo --gc --minify
 ```
 
 Open http://localhost:1313/
+
+> **Hugo >= 0.153 note:** Hinode v1.23.7 configures module mounts with the removed
+> `includeFiles`/`excludeFiles` keys, which breaks `hugo server` and `hugo` on newer
+> Hugo versions. Run `pwsh scripts/vendor-theme.ps1` once after `hugo mod get` — it
+> vendors the theme into `_vendor/` (git-ignored) and patches the mounts to the new
+> `files` syntax. Re-run it whenever theme modules are updated.
+> CI is unaffected because it pins Hugo 0.163.1.
 
 ## Project layout
 

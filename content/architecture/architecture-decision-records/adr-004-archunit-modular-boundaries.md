@@ -18,7 +18,7 @@ Use **ArchUnit** in `ArchitectureTest` to enforce:
 
 1. **No cycles** between top-level slices matching `com.jongsoft.finance.(*)..`
 2. **Layering** against the PlantUML diagram `src/test/resources/architecture/layer-design.puml` (generated API, REST adapters, domain layers, JPA)
-3. **Explicit module layers** for major domains (`core`, `banking`, `budget`, `classification`, `contract`, `spending`, `exporter`, `suggestion`) with documented allowed dependencies
+3. **Explicit module layers** for major domains (`core`, `banking`, `budget`, `classification`, `contract`, `spending`, `project`, `invoice`, `exporter`, `suggestion`) with documented allowed dependencies
 
 - `spending` may access `core`, `banking`, and `budget` (reads transactions and budgets via ports and shared domain types; no dependency on `exporter` or `suggestion`).
 - Other modules must not depend on `spending`.

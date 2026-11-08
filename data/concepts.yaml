@@ -2,9 +2,11 @@
   pages:
     - title: Accounts
     - title: Transactions
-    - title: Recurring Transactions
+    - title: Categories
     - title: Budgets
+    - title: Recurring Transactions
     - title: Contracts
+    - title: Saving Goals
 - title: Application
   pages:
     - title: Features

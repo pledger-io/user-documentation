@@ -1,28 +1,35 @@
 ---
 title: Contracts in finance
-description: Agreements between parties and why they matter in bookkeeping.
+description: Recurring agreements with a company and why tracking them matters.
 icon: fas file-contract
 thumbnail: img/concepts/financial/contracts.svg
 show_thumbnail: false
 type: docs
 weight: 4
 ---
-In Pledger.io contracts are agreements between two or more parties to do something for each other.
+A contract is a recurring agreement between you and a company:
+a phone subscription, a rental agreement, insurance, a gym membership.
+Contracts define what you pay, how often, and until when —
+and they are easy to forget about until the money leaves your account.
 
-## What are contracts in finance?
+## Why track contracts?
 
-Imagine you and your friend want to trade something valuable, like toys.
-You both want to make sure the trade is fair and everyone keeps their promises.
-So, you decide to write down what each of you will give and get in a piece of paper.
-That piece of paper is like a contract.
+Recording your contracts helps you in three ways:
 
-Now, in a financial bookkeeping system, contracts are kind of like those papers.
-When businesses or people agree to do something for each other, like buying or selling goods, lending money, or providing services, they write down the terms of their agreement in a contract.
-This helps everyone involved remember what they agreed to and makes sure everyone sticks to their promises.
+- **Awareness**: a single list of all recurring commitments and their monthly or yearly cost.
+- **Timely action**: contracts often auto-renew. Knowing the end date lets you cancel or renegotiate in time.
+- **Complete bookkeeping**: linking transactions to a contract shows the full cost of that agreement over its lifetime.
 
-## Why are contracts important in finance?
+## Contracts in Pledger.io
 
-In the bookkeeping system, contracts are important because they record the transactions between different parties.
-These transactions can involve money, goods, services, or anything else of value.
-By keeping track of contracts, businesses can stay organized, make sure they get paid for what they do, and make sure they fulfill their obligations to others.
-It's like a written agreement that helps keep everything running smoothly and fairly in the world of finance.
+A contract in Pledger.io has a name, the company it is with (a creditor account),
+a start and end date, and an optional description.
+
+You can:
+
+- Attach a document, such as the signed agreement, to the contract.
+- Ask to be warned before the contract ends, so you have time to act.
+- Link transactions to the contract, or schedule the recurring payment through
+  a [scheduled transaction](/concepts/financial/recurring-transactions/).
+
+See [How to manage contracts](/how-to/your-finances/contracts/) for the practical steps.

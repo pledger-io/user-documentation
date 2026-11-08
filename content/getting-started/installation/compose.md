@@ -16,7 +16,6 @@ A compose file describes how the deployment of the various images should happen.
 To be able to deploy Pledger.io you can use the compose file below as a template.
 
 ```yaml
-version: '3.7'
 services:
     pledger:
       container_name: pledger
@@ -55,7 +54,7 @@ volumes:
 Once the compose file is created you can start the deployment using the command below.
 
 ```shell
-docker-compose up -d
+docker compose up -d
 ```
 
 TIP: This command should be run in the same directory as the compose file.
@@ -64,7 +63,7 @@ This will start the deployment in the background.
 You can check the status of the deployment using the command below.
 
 ```shell
-docker-compose ps
+docker compose ps
 ```
 
 This will show the status of the deployment for each of the containers.

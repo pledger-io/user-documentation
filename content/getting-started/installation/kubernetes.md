@@ -56,9 +56,9 @@ spec:
             - name: http
               containerPort: 8080
           volumeMounts:
-            - mountPath: 'opt/storage/logs'
+            - mountPath: '/opt/storage/logs'
               name: pledger-log-volume
-            - mountPath: 'opt/storage/upload'
+            - mountPath: '/opt/storage/upload'
               name: pledger-data-volume
           livenessProbe:
             httpGet:

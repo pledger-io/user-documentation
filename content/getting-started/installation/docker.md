@@ -62,11 +62,11 @@ Make sure to edit any environment variables to match your setup.
          -v pledger_uploads:/opt/storage/upload \
          -p 8080:8080 \
          --name pledger \
-         -e DB_TYPE=mysql
-         -e DATABASE_HOST=mariadb
-         -e DATABASE_SCHEMA=pledger
-         -e DATABASE_USER=pledger
-         -e DATABASE_PASSWORD=pledger
+         -e DB_TYPE=mysql \
+         -e DATABASE_HOST=mariadb \
+         -e DATABASE_SCHEMA=pledger \
+         -e DATABASE_USER=pledger \
+         -e DATABASE_PASSWORD=pledger \
          ghcr.io/pledger-io/amd64-core:stable
 {{< /command >}}
 

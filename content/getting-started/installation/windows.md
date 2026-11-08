@@ -13,6 +13,10 @@ Once installed it will automatically start the server and connect you to it.
 >[!WARNING]
 > The standalone version of Pledger.io is still experimental.
 > Make sure you back up the database regularly to prevent data-loss.
+>
+> Standalone installers are not published for every release and can lag behind the
+> latest version. The [Docker installation](/getting-started/installation/docker/) always
+> tracks the newest release.
 
 ## Installation
 

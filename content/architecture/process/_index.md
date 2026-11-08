@@ -10,5 +10,10 @@ Each page explains how a process works from a technical perspective, including k
 ## How to read these process docs
 
 Start with [Transaction Import](/architecture/process/transaction-import/) to understand shared process concepts.
-Then continue with [Scheduled Transactions](/architecture/process/scheduled-transactions/) and [Contract Termination](/architecture/process/contract-termination/).
-Use [Account Reconcile](/architecture/process/account-reconcile/) when focusing on accounting correctness and balance validation.
+Then continue with [Account Reconcile](/architecture/process/account-reconcile/) for accounting correctness and balance validation.
+
+>[!NOTE]
+> Older versions of Pledger.io modeled these flows in Camunda BPM.
+> Camunda is no longer part of the runtime — see
+> [ADR-005](/architecture/architecture-decision-records/adr-005-legacy-camunda-migrations/) —
+> processes are now executed by in-process services and schedulers.

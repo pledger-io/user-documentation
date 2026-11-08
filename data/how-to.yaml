@@ -2,10 +2,16 @@
   pages:
     - title: Accounts
     - title: Transactions
+    - title: Importing
     - title: Budgeting
-    # - title: Contracts
+    - title: Contracts
+    - title: Saving goals
     - title: Liabilities
+    - title: Reports
+    - title: Dashboard
+      link: overview
 - title: Advanced
   pages:
     - title: Rules
     - title: Scheduling
+- title: Profile and settings

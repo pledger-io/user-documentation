@@ -5,6 +5,60 @@ Edit this file, then run: `scripts/generate-releases.ps1`
 Use `## 5.1.0` for version headings (or `== 5.1.0` — both work).
 Use `###` / `####` for sections (or `===` / `====`).
 
+## 6.0.4
+
+*Release date: 2026-12-04*
+
+### Changes
+
+- Move budget spending calculation logic into the budget domain module
+- Include own accounts in the balance breakdown by account
+- Add support for filtering transactions by account type
+- Introduce basic financial health analysis
+- Fix navigation and safeguards during batch imports
+
+### Dependency management
+
+#### Backend
+- Update `io.micronaut.platform:micronaut-platform` to v5.2.8
+- Update LangChain4j to v1.24.0
+- Update `org.bouncycastle:bcpkix-jdk18on` to v1.87
+- Update `org.bouncycastle:bcprov-jdk18on` to v1.87
+- Update `analysis-sonar` to v7.6.0.18749
+- Update Gradle to v9.9.1
+- Update non-major dependencies
+
+#### Frontend
+- Update `@eslint-react/eslint-plugin` to v5.30.6
+- Update `@stylistic/eslint-plugin` to v6
+- Update `@testing-library/jest-dom` to v8
+- Update `@iconify-icon/react` to v3.0.6
+- Update `typescript-eslint` to v8.74.0
+- Update `eslint` to v10.15.0
+- Update `vitest` to v5.1.0
+- Update `spacetime` to v7.17.0
+- Update `react-hook-form` to v7.92.0
+- Update `react-router` to v8.5.1
+- Update `sass` to v1.108.1
+- Update `sass-embedded` to v1.108.2
+- Update `chart.js` to v4.6.1
+- Update `axios` to v1.21.0
+- Update `vite` to v8.3.6
+- Update `jsdom` to v31
+- Update Node.js support
+- Update Gradle to v9.9.0
+- Update patch version dependencies
+
+#### Build tooling
+- Update Micronaut to v5.2.2
+- Update Ollama Docker image to v0.40.13
+- Update Electron to v45.5.0
+- Update `electron-builder` to v26.18.0
+- Update Node.js to v26
+- Update Gradle to v9.9.2
+- Update `io.micronaut.application` to v5.1.0
+- Update patch version dependencies
+
 ## 6.0.3
 
 *Release date: 2026-10-04*

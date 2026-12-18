@@ -5,6 +5,51 @@ Edit this file, then run: `scripts/generate-releases.ps1`
 Use `## 5.1.0` for version headings (or `== 5.1.0` — both work).
 Use `###` / `####` for sections (or `===` / `====`).
 
+## 6.1.0
+
+*Release date: 2026-12-18*
+
+## Changes
+
+- Add scheduled financial health calculations
+- Introduce the first version of financial health score computations
+- Add the financial health API
+- Add a financial reporting dashboard
+- Integrate the financial health overview into the dashboard
+
+## Dependency management
+
+### Backend
+- Update `io.micronaut.platform:micronaut-platform` to v5.2.9
+- Update `org.awaitility:awaitility` to v4.4.0
+- Update `micronaut-application` to v5.1.0
+- Update `micronaut-openapi` to v5.1.0
+- Update Gradle to v9.9.3
+- Update non-major dependencies
+
+### Frontend
+- Update `eslint` to v10.17.0
+- Update `primeicons` to v8.1.0
+- Update `spacetime` to v7.19.0
+- Update `vite` to v8.4.1
+- Update `react-chartjs-2` to v6
+- Update `axios` to v1.22.0
+- Update `lint-staged` to v17.7.0
+- Update `react-hook-form` to v7.93.0
+- Update `@stylistic/eslint-plugin` to v6.1.0
+- Update `sass` to v1.109.0
+- Update `sass-embedded` to v1.109.0
+- Update `jsdom` to v31.3.0
+- Update `typescript-eslint` to v8.76.0
+- Update TypeScript to v7
+- Update Node.js support to `>=22.0.0 <=26.15.0`
+
+### Build tooling
+- Update Electron to v45.7.0
+- Update Ollama Docker image to v0.40.21
+- Update Micronaut to v5.2.9
+- Update patch dependencies
+
 ## 6.0.4
 
 *Release date: 2026-12-04*

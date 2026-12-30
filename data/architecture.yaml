@@ -21,4 +21,6 @@
       link: adr-004-archunit-modular-boundaries
     - title: ADR-005 Legacy Camunda
       link: adr-005-legacy-camunda-migrations
+    - title: ADR-006 Shared Transaction Imports
+      link: adr-006-shared-transaction-import-pipeline
 - title: API Docs

@@ -4,6 +4,8 @@ type: docs
 weight: 2
 ---
 
+See [ADR-006](/architecture/architecture-decision-records/adr-006-shared-transaction-import-pipeline/) for the decision to separate bank collection from shared import processing.
+
 ## Sources and jobs
 
 A CSV upload starts one job. A bank connection belongs to a user and can span several links.

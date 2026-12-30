@@ -14,5 +14,6 @@ Each ADR captures a specific technical decision, the context in which it was mad
     {{< card path="architecture/architecture-decision-records/adr-003-jetty-runtime" header-style="none" />}}
     {{< card path="architecture/architecture-decision-records/adr-004-archunit-modular-boundaries" header-style="none" />}}
     {{< card path="architecture/architecture-decision-records/adr-005-legacy-camunda-migrations" header-style="none" />}}
+    {{< card path="architecture/architecture-decision-records/adr-006-shared-transaction-import-pipeline" header-style="none" />}}
 
 {{</ card-group>}}

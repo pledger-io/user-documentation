@@ -24,7 +24,7 @@ With the reporting you get a quick and easy overview of your finances.
 * Multiple users supported, all with their own accounts and transactions.
 * A navigation model with section-level pages and local in-section navigation for faster discovery.
 * Global quick search (`Ctrl+K`) to jump directly to pages and common actions.
-* Importing bank statements with CSV mapping support, including import overview and continuation workflows.
+* [Transaction imports](/how-to/your-finances/importing/) from CSV statements or an optional paid bank connection, with shared account review and history.
 * Monthly budgeting with setup wizard, forecast/risk visibility, and corrective action links.
 * [Saving goals](/how-to/your-finances/saving-goals/) to reserve money on a savings account for a target.
 * [Automation rules](/how-to/advanced/rules/) that categorize and enrich transactions for you.

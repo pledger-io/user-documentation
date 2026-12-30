@@ -4,9 +4,45 @@ type: docs
 weight: 2
 ---
 
-## Api operations involved
+## Sources and jobs
 
-In the frontend application the following API operations are involved:
+A CSV upload starts one job. A bank connection belongs to a user and can span several links.
+Each link maps a provider account to a local account and stores import preferences.
+The connection outlives individual jobs. [Setup and recovery](/how-to/your-finances/importing/) use the same import history for both sources.
+
+| Operation under `/v2/api` | Responsibility |
+| --- | --- |
+| `POST /bank-connections/setup/{remoteBankType}`, `GET /bank-connections/accounts` | Store the owner's credentials and discover masked accounts. |
+| `POST /bank-connections` | Save selected links and preferences. |
+| `POST /bank-connections/{connectionId}/refresh` | Request collection for a connection. The listener also runs the scheduled sweep for due links. |
+| `POST /bank-connections/refresh` | Request processing of staged data across connections. This does not fetch transactions. |
+| `GET` and `POST /batch-importer/account-review` | List grouped decisions and save an answer. Filter the list with `jobSlug` to review one job. Reload after saving or receiving a conflict. |
+| `DELETE /bank-connections/{connectionId}` | Mark the connection revoked. See [retention and shutdown](/getting-started/installation/configuration/#automatic-bank-imports). |
+
+### Collection and posting
+
+The exporter runs two schedules independently. By default, `application.schedules.importer.openbank.cron` checks
+active links every four hours and skips those already collected through today. The adapter reads a date window
+from the collection checkpoint, falling back to 90 days ago when no checkpoint exists. Each request spans at most
+30 days from its start. Check the actual covered range before filling gaps from CSV.
+
+`application.schedules.importer.import-runs.cron` runs every six hours starting at 01:00.
+For each active link with a backlog, the scheduler looks up its configuration. The first pass may only create the
+configuration. A later pass creates a job if that configuration has no active job.
+A link waiting for review can accumulate more rows while another link proceeds.
+
+The import process writes a transaction snapshot before mapping accounts. For a bank job, staged rows are
+marked processed when copied into the snapshot. Neither this marker nor the collection timestamp proves that
+transactions have posted. Review previews and posting read the snapshot. Compatible counterparty matches can
+resolve tasks across jobs for one owner. A counterparty match alone cannot identify a duplicate payment.
+
+The posting step compares both accounts, amount and transaction date. A similar transaction can flag the new
+entry as `POSSIBLE_DUPLICATE` while still creating it. The provider transaction ID is present in the input,
+but the posting step does not use it to prevent replay. Reconcile overlapping statements before importing them.
+
+## CSV configuration and job API
+
+The file setup and per-job endpoints remain available alongside grouped review:
 
 - `POST /v2/api/batch-importer-config`, for creating a new import configuration.
 - `POST /v2/api/batch-importer`, for creating a new import job.
@@ -20,12 +56,12 @@ When calling the `POST /v2/api/batch-importer-config` API operation, the user mu
 ```json
 {
   "name": "A logical name",
-  "type": "csv",
+  "type": "CSVImportProvider",
   "fileCode": "unique-code-returned-by-upload-api-operation"
 }
 ```
 
-Make sure to store the returned `id` of the configuration, as it will be required when creating the import job.
+Use the configuration name when creating a job. The configuration file and the statement are separate uploads.
 
 More details on this can be found in the [Create batch import configuration](/architecture/api-docs/#tag/batch-importer/operation/createConfiguration).
 
@@ -35,54 +71,37 @@ When calling the `POST /v2/api/batch-importer` API operation, the user must prov
 
 ```json
 {
-  "configuration": "the-id-of-the-configuration",
-  "fileTokens": "unique-code-returned-by-upload-api-operation"
+  "configuration": "A logical name",
+  "fileToken": "file-code-for-the-csv-statement"
 }
 ```
 
 More details on this can be found in the [Create batch import job](/architecture/api-docs/#tag/batch-importer/operation/createJob).
 
-### Available user task
+### Review and configuration tasks
 
-When calling the `GET /v2/api/batch-importer/{slug}/tasks` API operation, the user will be presented with the following information.
+`GET /v2/api/batch-importer/{slug}/tasks` returns an array. For CSV setup, keep the supplied
+`importerConfiguration` in the task variables and confirm `accountId`, `applyRules` and `generateAccounts`.
+To complete a task, post its returned `id` as `name` alongside the updated `variables` to the same URL.
+Examples and masked identifiers are for display only.
 
->[!WARNING]
-> This will return a BAD REQUEST if the import job is not in a state that requires user interaction.
+For grouped account review, submit one original task reference from the decision to
+`POST /v2/api/batch-importer/account-review` with the selected counterparty account.
 
 ```json
 {
-  "id": "logical-id",
-  "name": "name of the task",
-  "variables": {}
+  "jobSlug": "import-job-slug",
+  "taskId": "task-id-from-the-decision",
+  "accountId": 42
 }
 ```
 
-There are essentially two types of tasks:
-
-#### Import configuration
-
-This allows the user to change the default configuration for this specific import job.
-```json
-{
-  "importerConfiguration" : {},
-  "accountId": 1,
-  "applyRules": true,
-  "generateAccounts": true
-}
-```
-
-#### Account mapping
-
-This allows the user to map account names to existing accounts in the system.
-```json
-{
-  "name": "The account name"
-}
-```
+A successful save returns HTTP 204. Reload the queue to see which other jobs still need answers.
+If another session already resolved the task, refresh before submitting another decision.
 
 ## The business process
 
-Below is a business process diagram of the transaction import process.
+The diagram shows the shared processing steps after setup.
 This diagram only contains those phases that do not require user interaction.
 
 {{< plantuml >}}
@@ -95,7 +114,7 @@ if (open tasks) then (no)
   :Start process step;
   switch (internal state)
     case (ACCOUNT_MAPPING)
-       :Read account names;
+       :Read or create transaction snapshot;
        repeat :until all accounts are mapped;
          :Lookup account in system;
          :Store in internal state;
@@ -112,7 +131,7 @@ if (open tasks) then (no)
          IMPORT;
        endif; 
     case (IMPORT)
-       :Read transactions;
+       :Read transactions from snapshot;
        repeat :until all transactions are imported;
          :Import transaction;
          :Link to import job;

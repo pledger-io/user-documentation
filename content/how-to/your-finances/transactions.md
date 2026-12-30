@@ -18,8 +18,7 @@ Inside this section, use the local section navigation to switch between:
 
 - **Income & expense transactions**
 - **Transfers**
-- **Import overview**
-- **Start import**
+- **Transaction imports**
 - **Categories**
 
 You can also use the global quick search (`Ctrl+K`) to jump directly to these pages.
@@ -55,9 +54,4 @@ This keeps account-to-account movements separated from income/expense reporting 
 
 ## Use the import workflow
 
-The transactions section exposes two import destinations:
-
-- **Import overview**: inspect previously imported files and continue existing imports.
-- **Start import**: begin a new import run.
-
-Use the overview when you need to audit what happened in a previous import, or continue processing later.
+Open [Transaction imports](/how-to/your-finances/importing/) to upload CSV files, manage bank connections, review accounts and inspect completed imports.

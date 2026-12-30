@@ -111,7 +111,7 @@ They include:
 
 * *Dashboard*: Action-first overview of balance, budget status, and spending trends.
 * *Authentication*: Login and registration flows.
-* *Transactions*: Income/expense, transfers, import overview/start import, categories.
+* *Transactions*: Income/expense, transfers, transaction imports, categories.
 * *Budgets*: First-budget setup, monthly overview, category-level follow-up actions.
 * *Accounts*: Own/creditor/debtor/liability account management and reconciliation.
 * *Contracts*: Recurring contract management.

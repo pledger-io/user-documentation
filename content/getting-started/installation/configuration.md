@@ -1,6 +1,6 @@
 ---
 title: Configuring your application
-description: Tune database, mail, and optional AI settings with environment variables.
+description: Tune database, mail, bank import and optional AI settings with environment variables.
 icon: fas sliders
 thumbnail: img/getting-started/installation/configuration.svg
 show_thumbnail: false
@@ -20,6 +20,39 @@ Pledger.io uses environment variables to configure the application.
 >[!NOTE]
 >The backend also ships a PostgreSQL profile (`psql`).
 >Advanced setups can activate it directly with `MICRONAUT_ENVIRONMENTS=jpa,psql` instead of using `DB_TYPE`.
+
+## Automatic bank imports
+
+CSV imports need no provider credentials. Leave `OPENBANKING_ENABLED` **unset** for a CSV-only installation.
+The server checks whether the property `openbanking.enabled` is present. Setting it to `false` can still load the adapter.
+
+To enable [bank imports](/how-to/your-finances/importing/#connect-a-bank), serve Pledger over HTTPS,
+provide persistent private storage, allow outbound HTTPS to open-banking.io and set `OPENBANKING_ENABLED=true`.
+Restart the REST service. Each user supplies their own credentials through the web app.
+Do not provision a shared provider key. Test with one account and compare the result with a statement before adding others.
+
+### Storage and retention
+
+- The API key and private decryption key are stored together under `MICRONAUT_APPLICATION_STORAGE_LOCATION` in
+  `upload/open-banking/<owner>.config`. Restrict access to the service account. Protect the volume and backups with encryption.
+  Keep credentials, raw statements and transaction logs out of support tickets.
+- The database holds connection settings and staged transactions. Processing marks staged rows as processed.
+  A completed import triggers an attempt to delete its working snapshot. There is no guaranteed deletion interval for
+  staged rows, import history or saved keys. Include these and any remaining files in your retention and backup policy.
+- Back up the database and storage together. Deleting a waiting job's files can prevent review or posting.
+  After restoring a backup, check for old credentials and compare import history with the ledger before resuming collection.
+
+### Stop bank imports safely
+
+1. Ask users to finish pending reviews, compare queued counts with posted entries and disconnect each active connection.
+   Revoke keys and cancel any subscription separately at the provider. For suspected exposure, revoke the key immediately.
+2. Stop the REST service, remove `OPENBANKING_ENABLED` and any other definition of `openbanking.enabled`.
+   Removing the adapter stops provider collection. The import scheduler can still process already collected data.
+   If no further posting is acceptable, keep the service stopped until outstanding work has been accounted for.
+3. Remove an owner's saved file only after confirming that none of their links still require it.
+   Disconnect alone leaves this file in place. Apply the same retention policy to backups.
+4. Restart the service. Verify that account discovery is disabled and no outbound checks occur. Resume with CSV for dates missing from
+   both the ledger and the queue.
 
 ## MySQL configuration options
 

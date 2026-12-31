@@ -5,6 +5,47 @@ Edit this file, then run: `scripts/generate-releases.ps1`
 Use `## 5.1.0` for version headings (or `== 5.1.0` — both work).
 Use `###` / `####` for sections (or `===` / `====`).
 
+## 6.2.0
+
+*Release date: 2026-12-31*
+
+### Import improvements
+- Add an account review workflow for imported transactions
+- Improve the import overview and review status
+- Introduce shared import preferences for CSV and remote banking imports
+- Rework the CSV import configuration
+- Add status summaries for batch imports
+- Add transaction snapshots for imports
+- Add a preview feature for import mappings
+- Reuse account synonyms for pending import mappings
+- Add account review for pending import mappings
+- Prevent duplicate transactions from being staged for the same remote banking link
+
+### Remote banking
+- Add initial support for connecting to remote banks using grants
+- Introduce banking synchronization operations
+- Add support for continuous imports
+- Add a setup flow for remote banking connections
+
+### Build tooling
+- Add native build support for the Windows application
+
+### Dependency management
+
+#### Frontend
+- Update TypeScript to v7.1.0
+- Update `sass` to v2
+- Update `sass-embedded` to v2
+- Update `react-hook-form` to v7.94.0
+- Update `spacetime` to v7.20.0
+- Update `typescript-eslint` to v8.77.0
+- Update `axios` to v1.23.0
+
+#### Build tooling
+- Update Electron to v45.8.2
+- Update Ollama Docker image to v0.40.25
+- Update patch version dependencies
+
 ## 6.1.0
 
 *Release date: 2026-12-18*

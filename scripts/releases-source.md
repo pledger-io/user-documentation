@@ -5,6 +5,15 @@ Edit this file, then run: `scripts/generate-releases.ps1`
 Use `## 5.1.0` for version headings (or `== 5.1.0` — both work).
 Use `###` / `####` for sections (or `===` / `====`).
 
+## 6.2.1
+
+*Release date: 2027-01-02*
+
+### Improvements
+
+- Fix an issue that the start date of the remote bank sync was not set as the first date to synchronize
+- Change the setup of the classification AI system, so it works better on small local models
+
 ## 6.2.0
 
 *Release date: 2026-12-31*
